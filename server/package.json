@@ -1,0 +1,12 @@
+{
+    "name": "cyber-xiangqi-server",
+    "version": "1.0.0",
+    "description": "赛博棋局 - 局域网联机服务器",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "ws": "^8.0.0"
+    }
+}

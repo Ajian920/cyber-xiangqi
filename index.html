@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赛博棋局 CYBER XIANGQI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="splash-screen" class="splash-screen">
+            <div class="splash-glitch">
+                <h1 class="glitch-text" data-text="赛博棋局">赛博棋局</h1>
+                <div class="splash-subtitle">CYBER XIANGQI v2.077</div>
+            </div>
+            <div class="splash-menu">
+                <button class="cyber-btn" onclick="startGame('ai')"><span class="btn-icon">◈</span> 单机对弈 · 人机大战</button>
+                <button class="cyber-btn" onclick="startGame('host')"><span class="btn-icon">◉</span> 局域网 · 创建房间</button>
+                <button class="cyber-btn" onclick="startGame('join')"><span class="btn-icon">◎</span> 局域网 · 加入房间</button>
+                <div class="difficulty-select" id="difficulty-panel" style="display:none;">
+                    <span class="label">AI强度：</span>
+                    <button class="diff-btn active" onclick="setDifficulty(2,this)">新手</button>
+                    <button class="diff-btn" onclick="setDifficulty(3,this)">棋手</button>
+                    <button class="diff-btn" onclick="setDifficulty(4,this)">大师</button>
+                    <button class="diff-btn" onclick="setDifficulty(5,this)">宗师</button>
+                </div>
+                <div class="join-panel" id="join-panel" style="display:none;">
+                    <input type="text" id="room-input" placeholder="输入房间地址 ws://IP:端口" class="cyber-input">
+                    <button class="cyber-btn small" onclick="joinRoom()">连接</button>
+                </div>
+                <div class="host-panel" id="host-panel" style="display:none;">
+                    <div class="room-info">等待对手连接...</div>
+                    <div class="room-url" id="room-url"></div>
+                </div>
+            </div>
+            <div class="splash-footer">NEURAL LINK ESTABLISHED · 2077</div>
+        </div>
+        <div id="game-screen" class="game-screen" style="display:none;">
+            <div class="top-bar">
+                <div class="player-info player-black">
+                    <div class="avatar">暗</div>
+                    <div class="player-details">
+                        <div class="player-name" id="black-name">AI · 暗影</div>
+                        <div class="player-timer" id="black-timer">--:--</div>
+                    </div>
+                    <div class="captured" id="black-captured"></div>
+                </div>
+                <div class="game-status">
+                    <div id="turn-indicator" class="turn-indicator">红方先行</div>
+                    <div id="game-message" class="game-message"></div>
+                </div>
+                <div class="player-info player-red">
+                    <div class="avatar red">明</div>
+                    <div class="player-details">
+                        <div class="player-name" id="red-name">玩家 · 明光</div>
+                        <div class="player-timer" id="red-timer">--:--</div>
+                    </div>
+                    <div class="captured" id="red-captured"></div>
+                </div>
+            </div>
+            <div class="board-container">
+                <canvas id="board-canvas"></canvas>
+                <canvas id="fx-canvas"></canvas>
+            </div>
+            <div class="bottom-bar">
+                <button class="action-btn" id="btn-undo" onclick="undoMove()"><span>⟲</span> 悔棋</button>
+                <button class="action-btn" id="btn-hint" onclick="showHint()"><span>◈</span> 提示</button>
+                <button class="action-btn" id="btn-restart" onclick="restartGame()"><span>⟳</span> 重开</button>
+                <button class="action-btn" id="btn-flip" onclick="flipBoard()"><span>↕</span> 翻转</button>
+                <button class="action-btn" id="btn-sound" onclick="toggleSound()"><span id="sound-icon">♫</span> 音效</button>
+                <button class="action-btn" id="btn-back" onclick="backToMenu()"><span>✕</span> 返回</button>
+            </div>
+            <div class="move-log-panel" id="move-log-panel">
+                <div class="log-header">走棋记录</div>
+                <div class="log-list" id="move-log-list"></div>
+            </div>
+            <div class="online-panel" id="online-panel" style="display:none;">
+                <div class="online-status" id="online-status">已连接</div>
+                <div class="ping" id="ping-display">PING: --</div>
+            </div>
+        </div>
+        <div id="result-modal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <div class="result-text" id="result-text"></div>
+                <div class="result-sub" id="result-sub"></div>
+                <div class="modal-buttons">
+                    <button class="cyber-btn" onclick="restartGame()">再来一局</button>
+                    <button class="cyber-btn secondary" onclick="backToMenu()">返回大厅</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="engine.js"></script>
+    <script src="ai.js"></script>
+    <script src="audio.js"></script>
+    <script src="renderer.js"></script>
+    <script src="network.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
