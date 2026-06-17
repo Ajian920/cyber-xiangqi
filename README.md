@@ -130,3 +130,9 @@ cyber-chess/
 - 中国象棋传统规则
 - 赛博朋克美学风格
 - Web Audio API 合成音效方案
+
+---
+
+## 📝 制作日志
+
+完整的开发过程记录见 → [DEVELOPMENT.md](DEVELOPMENT.md)
